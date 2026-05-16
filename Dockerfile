@@ -8,7 +8,7 @@ ARG USER_UID=1001
 ARG USER_GID=1001
 ARG INSTALL_CODEX_CLI=true
 ARG INSTALL_CLAUDE_CODE=true
-ARG INSTALL_GROK_BUILD=false
+ARG INSTALL_GROK_BUILD=true
 ARG CODEX_CLI_VERSION=latest
 ARG CLAUDE_CODE_VERSION=latest
 
@@ -56,7 +56,7 @@ RUN set -eux; \
 
 ENV USERNAME="${USERNAME}" \
     NPM_CONFIG_PREFIX="/opt/npm-global" \
-    PATH="/home/${USERNAME}/.grok/bin:/opt/npm-global/bin:/opt/ai-python/bin:/home/${USERNAME}/.local/bin:${PATH}" \
+    PATH="/opt/grok/bin:/home/${USERNAME}/.grok/bin:/opt/npm-global/bin:/opt/ai-python/bin:/home/${USERNAME}/.local/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     NODE_ENV=development
@@ -75,5 +75,17 @@ RUN set -eux; \
         curl -fsSL https://x.ai/cli/install.sh | bash; \
     fi; \
     npm cache clean --force
+
+USER root
+
+RUN set -eux; \
+    if [ "${INSTALL_GROK_BUILD}" = "true" ]; then \
+        install -d -m 0755 /opt/grok/bin; \
+        cp -L "/home/${USERNAME}/.grok/bin/grok" /opt/grok/bin/grok; \
+        cp -L "/home/${USERNAME}/.grok/bin/agent" /opt/grok/bin/agent; \
+        chmod 0755 /opt/grok/bin/grok /opt/grok/bin/agent; \
+    fi
+
+USER ${USERNAME}
 
 CMD ["sleep", "infinity"]

@@ -9,7 +9,7 @@ services:
         USER_GID: ${USER_GID:-1001}
         INSTALL_CODEX_CLI: ${INSTALL_CODEX_CLI:-true}
         INSTALL_CLAUDE_CODE: ${INSTALL_CLAUDE_CODE:-true}
-        INSTALL_GROK_BUILD: ${INSTALL_GROK_BUILD:-false}
+        INSTALL_GROK_BUILD: ${INSTALL_GROK_BUILD:-true}
         CODEX_CLI_VERSION: ${CODEX_CLI_VERSION:-latest}
         CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-latest}
     image: ai-cli-workspace:local

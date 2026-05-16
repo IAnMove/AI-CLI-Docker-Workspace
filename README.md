@@ -1,6 +1,6 @@
 # AI CLI Docker Workspace
 
-Reproducible Linux environment to work with development tools and AI clients from Docker. Includes Python 3, Node.js 22, Git, ripgrep, tmux, Codex CLI, Claude Code, optional Grok Build, and official SDKs for OpenAI, Anthropic, and xAI/Grok APIs.
+Reproducible Linux environment to work with development tools and AI clients from Docker. Includes Python 3, Node.js 22, Git, ripgrep, tmux, Codex CLI, Claude Code, Grok Build, and official SDKs for OpenAI, Anthropic, and xAI/Grok APIs.
 
 The goal is to have a ready-to-use workspace where you can clone projects, run terminal tools, and test integrations without installing everything on your host machine.
 
@@ -125,11 +125,6 @@ AI CLIs:
 ```bash
 codex
 claude
-```
-
-When `INSTALL_GROK_BUILD=true`, Grok Build commands are also available:
-
-```bash
 grok
 agent
 ```
@@ -267,13 +262,15 @@ PY
 xAI provides **Grok Build**, an agentic CLI/TUI for software development currently in early beta.  
 **Requires a SuperGrok Heavy subscription** (xAI's high-tier paid plan). This subscription is independent from this Docker container.
 
-Grok Build is disabled by default because it uses a remote shell installer during the Docker build. To enable it, set this in `.env` before building:
+Grok Build is enabled by default. It uses a remote shell installer during the Docker build:
 
 ```dotenv
 INSTALL_GROK_BUILD=true
 ```
 
-When enabled, the official installer is executed during the Docker build:
+To disable it, set `INSTALL_GROK_BUILD=false` in `.env` before building.
+
+The official installer is executed during the Docker build:
 
 ```bash
 curl -fsSL https://x.ai/cli/install.sh | bash
@@ -297,7 +294,8 @@ grok -p "Explain this repository"   # Headless mode (no TUI)
    ```
 4. Add `C:\Users\YOUR_USERNAME\.grok\bin` to your Windows PATH so you can run `grok` from PowerShell and Windows Terminal.
 
-Inside the container it is installed and available in the PATH when `INSTALL_GROK_BUILD=true`.
+Inside the container it is installed and available in the PATH by default.
+The `grok` and `agent` binaries are copied to `/opt/grok/bin` during the image build so they remain available even when `/home/dev` is backed by a persistent Docker volume.
 
 **Important note:** Grok Build is still in early beta. Many of its advanced features (parallel subagents, worktrees, rich TUI, `/imagine`, `/imagine-video`, etc.) work best with an active SuperGrok Heavy subscription.
 
@@ -336,7 +334,7 @@ Edit `.env` before building the image:
 ```dotenv
 INSTALL_CODEX_CLI=true
 INSTALL_CLAUDE_CODE=true
-INSTALL_GROK_BUILD=false
+INSTALL_GROK_BUILD=true
 ```
 
 ### Pin Versions
@@ -429,7 +427,7 @@ docker compose down -v
 - If you define `AI_CLI_HOME_DIR`, you have full control over where `~/.grok` and Grok Build configuration are stored.
 - The optional local `ai-cli-home/` folder is ignored by Git and excluded from the Docker build context.
 - Codex CLI and Claude Code are installed with npm as a non-root user in `/opt/npm-global`.
-- Grok Build is opt-in. When enabled, it is installed as a non-root user using the official xAI installer.
+- Grok Build is installed as a non-root user using the official xAI installer. You can disable it with `INSTALL_GROK_BUILD=false`.
 
 Things to keep in mind:
 

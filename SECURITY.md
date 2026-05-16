@@ -12,14 +12,14 @@ This image is intended for local development with AI and coding CLIs. It is not 
 - Drops Linux capabilities in Docker Compose.
 - Keeps `.env`, `workspace/` contents, and optional `ai-cli-home/` out of Git.
 - Excludes `.env`, `workspace/`, and optional `ai-cli-home/` from the Docker build context.
-- Keeps Grok Build opt-in because it uses a remote shell installer during the Docker build.
+- Installs Grok Build by default using the official remote shell installer during the Docker build.
 
 ## Before Publishing or Releasing
 
 - Do not commit `.env`, API keys, CLI tokens, or a populated `ai-cli-home/`.
 - Keep `BIND_ADDRESS=127.0.0.1` unless LAN access is intentional.
 - Pin package versions for reproducible releases instead of using `latest`.
-- Review any remote installer before enabling it in a published build.
+- Review the Grok Build remote installer before publishing a release.
 - Rebuild the image from a clean checkout and run the smoke checks from the README.
 - Scan the built image with your normal container scanner before publishing it to a registry.
 
