@@ -165,6 +165,12 @@ Default value:
 WORKSPACE_DIR=./workspace
 ```
 
+Relative paths in `.env` are resolved from the directory that contains `docker-compose.yml`. With the default settings in this repository, Docker Compose resolves this to:
+
+```text
+K:\GROK\docker_cli\workspace -> /workspace
+```
+
 To point to an existing folder on your machine:
 
 ```dotenv
@@ -189,6 +195,8 @@ This is where **Grok Build** stores all its personal configuration:
 
 **By default**, an internal Docker volume called `ai_cli_home` is used (opaque, managed by Docker — you cannot easily see it on your disk).
 
+The npm and pip caches also use internal Docker volumes by default.
+
 **Recommendation:** If you plan to use Grok Build seriously, configure a visible folder on your host:
 
 ```dotenv
@@ -208,6 +216,8 @@ AI_CLI_HOME_DIR=./ai-cli-home
 ```
 
 All Grok Build related data (tokens, configuration, `~/.grok`) will now live in `./ai-cli-home` on your disk and will survive `docker compose down -v`.
+
+Like `WORKSPACE_DIR`, a relative `AI_CLI_HOME_DIR=./ai-cli-home` is resolved from the directory that contains `docker-compose.yml`.
 
 On Windows:
 
@@ -403,6 +413,24 @@ docker compose exec ai-cli bash
 docker compose stop
 docker compose down
 ```
+
+### `run --rm` vs `exec`
+
+Use `exec` when the service is already running:
+
+```bash
+docker compose up -d
+docker compose exec ai-cli bash
+```
+
+Use `run --rm` for one-off checks:
+
+```bash
+docker compose run --rm ai-cli grok --version
+docker compose run --rm ai-cli agent --help
+```
+
+`--rm` only removes the temporary container created for that one command. It does not remove the image, this repository, `workspace/`, Git commits, or Docker volumes.
 
 `docker compose down` removes the container but keeps the internal home volume (`ai_cli_home`) and caches. If you use `AI_CLI_HOME_DIR` pointing to a real host folder, that folder is **not deleted**. To also remove the internal Docker volumes, use:
 
