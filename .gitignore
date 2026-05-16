@@ -1,0 +1,6 @@
+.env
+ai-cli-home/
+.gitconfig-safe
+workspace/*
+!workspace/.gitkeep
+*.log

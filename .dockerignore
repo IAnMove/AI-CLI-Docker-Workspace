@@ -1,0 +1,17 @@
+.git
+.env
+ai-cli-home
+workspace
+.gitconfig-safe
+.venv
+node_modules
+dist
+build
+coverage
+.pytest_cache
+.mypy_cache
+.next
+__pycache__
+*.pyc
+*.pyo
+*.log
